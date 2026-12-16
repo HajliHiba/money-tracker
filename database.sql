@@ -38,7 +38,7 @@ INSERT INTO transactions (amount, description, type, transaction_date, category_
 (200.00, 'Facture électricité', 'expense', '2026-10-22', 3),
 (150.00, 'Abonnement transport', 'expense', '2026-10-25', 2),
 (320.00, 'Courses alimentaires', 'expense', '2026-11-02', 1),
-(1500.00, 'Loyer mensuel', 'expense', '2026-11-05', 3),
+(1500.00, 'loyer mensuel', 'expense', '2026-11-05', 3),
 (5000.00, 'Salaire novembre', 'income', '2026-11-06', 5),
 (45.00, 'Taxi', 'expense', '2026-11-08', 2),
 (110.00, 'Restaurant', 'expense', '2026-11-10', 1),
@@ -64,3 +64,20 @@ SET TYPE = 'income', description = 'Salaire'
 WHERE id = 30;
 SELECT * FROM transactions WHERE id = 1;
 DELETE FROM transactions WHERE id = 1;
+
+SELECT * FROM transactions
+WHERE transaction_date BETWEEN '2026-12-01' AND '2026-12-15';
+SELECT * FROM transactions WHERE type LIKE '%income%';
+SELECT * FROM transactions WHERE type LIKE '%expense%';
+SELECT* FROM transactions WHERE description LIKE '%loyer%';
+
+
+SELECT * FROM transactions ORDER BY transaction_date;
+SELECT * FROM transactions ORDER BY amount;
+SELECT * FROM transactions ORDER BY transaction_date DESC;
+SELECT * FROM transactions ORDER BY amount DESC;
+
+SELECT * FROM transactions ORDER BY amount LIMIT 5;
+SELECT * FROM transactions ORDER BY transaction_date LIMIT 5;
+SELECT * FROM transactions ORDER BY transaction_date DESC LIMIT 5;
+SELECT * FROM transactions ORDER BY amount DESC LIMIT 5;
