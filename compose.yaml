@@ -1,25 +1,71 @@
+# ============================================================
+# compose.yaml : lance 2 conteneurs et les relie entre eux
+#   - app : le site (PHP + Apache + mysqli)
+#   - db  : la base de données (MySQL)
+# Attention : l'indentation compte (2 espaces, pas de tabulation).
+# ============================================================
+
 services:
+
+  # ----------------------------------------------------------
+  # Conteneur 1 : "app" = ton site
+  # ----------------------------------------------------------
   app:
+    # Image NON prête sur Docker Hub : on la FABRIQUE avec le
+    # Dockerfile de ce dossier ("." = ce dossier).
     build: .
-    container_name: money_tracker_app
+
+    # Nom du conteneur (visible dans Docker Desktop).
+    container_name: php
+
+    # Donne les variables du fichier .env au conteneur,
+    # pour que db.php puisse les lire avec getenv(...).
+    env_file: .env
+
+    # Ouvre le site sur ton PC.
+    # Format : PORT_DE_TON_PC : PORT_DU_CONTENEUR
+    # Avec APP_PORT=8080, tu ouvres http://localhost:8080
     ports:
       - "${APP_PORT}:80"
+
+    # Partage ton dossier avec le conteneur : quand tu modifies
+    # un fichier PHP dans VSCode, il suffit de rafraîchir la page.
     volumes:
       - .:/var/www/html
+
+    # Démarre "db" avant "app" (le site a besoin de la base).
     depends_on:
       - db
 
+  # ----------------------------------------------------------
+  # Conteneur 2 : "db" = le serveur MySQL
+  # Le nom "db" est l'adresse utilisée dans db.php ($host = 'db').
+  # ----------------------------------------------------------
   db:
+    # Image DÉJÀ PRÊTE sur Docker Hub : on la télécharge telle
+    # quelle, pas de Dockerfile nécessaire.
     image: mysql:8.0
-    container_name: money_tracker_db
+
+    container_name: mysql
+
+    # Réglages lus par MySQL au premier démarrage
+    # (les valeurs viennent du .env) :
+    #   - le mot de passe de root
+    #   - le nom de la base à créer
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
+
+    # Ouvre MySQL sur ton PC pour l'extension Database Client
+    # de VSCode (host 127.0.0.1, port 3306, user root).
     ports:
       - "3306:3306"
-    volumes:
-      - mysql_data:/var/lib/mysql
-      - ./database.sql:/docker-entrypoint-initdb.d/01-database.sql:ro
 
+    volumes:
+      # Garde les données même si le conteneur s'arrête.
+      - mysql_data:/var/lib/mysql
+
+
+# Déclare le volume "mysql_data" utilisé par le service db.
 volumes:
   mysql_data:

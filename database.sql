@@ -1,6 +1,14 @@
+-- Active: 1797336365399@@127.0.0.1@3306
 DROP DATABASE IF EXISTS money_tracker;     -- drop database we use it so we delete the entire database and create another one
 CREATE DATABASE money_tracker;             -- we create a new database and give it a name and use it
 use money_tracker;
+CREATE Table users(
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(200) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 CREATE TABLE categories (                  -- creates a new table and gives it a name 
     id INT PRIMARY KEY AUTO_INCREMENT,     -- id is generated automatically, INT stores whole numbers, AUTO_INCREMENT generates a new key for every new row
     name VARCHAR(100) NOT NULL UNIQUE,     -- must be filled and can store up to 100 characters

@@ -1,3 +1,11 @@
+-- Active: 1798110473084@@127.0.0.1@3306
+INSERT INTO users (full_name, email, password_hash)
+VALUES
+('ahmed Amrani', 'ahmed@example.com', 'test_hash_1'),
+('Sara Alaoui', 'sara@example.com', 'test_hash_2'),
+('Youssef Bennani', 'youssef@example.com', 'test_hash_3'),
+('Salma Idrissi', 'salma@example.com', 'test_hash_4');
+SELECT * FROM users; 
 INSERT INTO categories (name, description) VALUES   -- we use it to insert and add data into a table and into the chosen columns
 ('Alimentation','Dépenses liées aux courses, aux repas et aux boissons.'),
 ('Transport','Dépenses liées aux déplacements et aux moyens de transport.'),
